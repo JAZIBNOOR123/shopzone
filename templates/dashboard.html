@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Hello, {{ me.name.split()[0] }}</h1>
+<div class="stats">
+  <div class="stat"><span class="muted">Orders placed</span><strong>{{ stats.n }}</strong></div>
+  <div class="stat"><span class="muted">Total spent</span><strong>{{ stats.spent|pkr }}</strong></div>
+  <div class="stat"><span class="muted">On the way</span><strong>{{ stats.active }}</strong></div>
+  <div class="stat"><span class="muted">Delivered</span><strong>{{ stats.delivered }}</strong></div>
+</div>
+<div class="two">
+  <div>
+    <div class="panel">
+      <div class="row"><h3>Recent orders</h3><a href="{{ url_for('orders') }}">See all</a></div>
+      {% if recent %}
+      <table>{% for o in recent %}
+        <tr><td><a href="{{ url_for('order_detail', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.created_at }}</td><td>{{ o.total|pkr }}</td><td><span class="status {{ o.status|lower }}">{{ o.status }}</span></td></tr>
+      {% endfor %}</table>
+      {% else %}<p class="muted">You have not placed an order yet.</p>{% endif %}
+    </div>
+    {% if top %}
+    <div class="panel"><h3>You buy these most</h3>
+      {% for t in top %}<div class="row"><span>{{ t.emoji }} {{ t.name }}</span><span class="muted">{{ t.q }} bought</span></div>{% endfor %}
+    </div>{% endif %}
+  </div>
+  <form method="post" class="panel form">
+    <h3>Your profile</h3>
+    <label>Name<input name="name" required value="{{ me.name }}"></label>
+    <label>Email<input value="{{ me.email }}" disabled></label>
+    <label>Phone<input name="phone" value="{{ me.phone }}"></label>
+    <label>Address<textarea name="address" rows="3">{{ me.address }}</textarea></label>
+    <button class="btn">Save changes</button>
+  </form>
+</div>
+{% endblock %}

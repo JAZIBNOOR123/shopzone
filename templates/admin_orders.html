@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Manage orders{% endblock %}
+{% block content %}
+<h1>Orders</h1>{% include "admin_nav.html" %}
+<div class="chips">
+  <a class="chip {{ '' if status else 'on' }}" href="{{ url_for('admin_orders') }}">All</a>
+  {% for s in STATUSES %}<a class="chip {{ 'on' if s==status }}" href="{{ url_for('admin_orders', status=s) }}">{{ s }}</a>{% endfor %}
+</div>
+<div class="panel scroll"><table>
+<tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>
+{% for o in orders %}
+<tr><td><a href="{{ url_for('order_detail', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.name }}<br><span class="muted">{{ o.phone }}</span></td><td>{{ o.created_at }}</td><td>{{ o.total|pkr }}</td>
+<td><form method="post" action="{{ url_for('admin_order_status', oid=o.id) }}" class="inline">
+<select name="status" onchange="this.form.submit()">{% for s in STATUSES %}<option {{ 'selected' if s==o.status }}>{{ s }}</option>{% endfor %}</select></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">No orders in this view.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

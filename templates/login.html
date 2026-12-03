@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<form method="post" class="panel form narrow">
+  <h1>Log in</h1>
+  <label>Email<input type="email" name="email" required autofocus></label>
+  <label>Password<input type="password" name="password" required></label>
+  <button class="btn block">Log in</button>
+  <p class="muted center">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  <p class="muted center">Demo admin: admin@shop.com / admin123</p>
+</form>
+{% endblock %}

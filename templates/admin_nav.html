@@ -1,0 +1,5 @@
+<div class="chips adminnav">
+  <a class="chip {{ 'on' if request.endpoint=='admin_home' }}" href="{{ url_for('admin_home') }}">Overview</a>
+  <a class="chip {{ 'on' if request.endpoint in ('admin_products','admin_product_form') }}" href="{{ url_for('admin_products') }}">Products</a>
+  <a class="chip {{ 'on' if request.endpoint=='admin_orders' }}" href="{{ url_for('admin_orders') }}">Orders</a>
+</div>

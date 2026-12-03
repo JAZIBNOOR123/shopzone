@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if items %}
+<div class="two">
+  <div class="panel">
+    {% for i in items %}
+    <div class="line">
+      <span class="mini">{{ i.p.emoji }}</span>
+      <div class="grow"><a href="{{ url_for('product', pid=i.p.id) }}"><strong>{{ i.p.name }}</strong></a><br><span class="muted">{{ i.p.price|pkr }} each</span></div>
+      <form method="post" action="{{ url_for('cart_update', pid=i.p.id) }}" class="inline">
+        <input type="number" name="qty" value="{{ i.qty }}" min="0" max="{{ i.p.stock }}" aria-label="Quantity">
+        <button class="btn ghost">Update</button>
+      </form>
+      <strong class="sub">{{ i.sub|pkr }}</strong>
+      <form method="post" action="{{ url_for('cart_remove', pid=i.p.id) }}"><button class="btn link" aria-label="Remove {{ i.p.name }}">Remove</button></form>
+    </div>
+    {% endfor %}
+  </div>
+  <aside class="panel summary">
+    <h3>Order summary</h3>
+    <div class="row"><span>Subtotal</span><span>{{ total|pkr }}</span></div>
+    <div class="row"><span>Shipping</span><span>{{ 'Free' if total >= 5000 else 'Rs 250' }}</span></div>
+    <div class="row total"><span>Total</span><span>{{ (total + (0 if total >= 5000 else 250))|pkr }}</span></div>
+    <a class="btn block" href="{{ url_for('checkout') }}">Go to checkout</a>
+    <a class="muted center" href="{{ url_for('index') }}">Keep shopping</a>
+  </aside>
+</div>
+{% else %}
+<div class="empty"><h2>Your cart is empty</h2><p>Add something you like and it will show up here.</p><a class="btn" href="{{ url_for('index') }}">Browse products</a></div>
+{% endif %}
+{% endblock %}

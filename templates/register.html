@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<form method="post" class="panel form narrow">
+  <h1>Create your account</h1>
+  <label>Full name<input name="name" required></label>
+  <label>Email<input type="email" name="email" required></label>
+  <label>Password (6+ characters)<input type="password" name="password" minlength="6" required></label>
+  <button class="btn block">Sign up</button>
+  <p class="muted center">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</form>
+{% endblock %}

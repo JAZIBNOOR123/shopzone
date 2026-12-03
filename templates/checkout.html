@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="two">
+  <form method="post" class="panel form">
+    <h3>Delivery details</h3>
+    <label>Full name<input name="name" required value="{{ request.form.get('name', user.name) }}"></label>
+    <label>Phone<input name="phone" required value="{{ request.form.get('phone', user.phone) }}" placeholder="0300 1234567"></label>
+    <label>Delivery address<textarea name="address" rows="3" required>{{ request.form.get('address', user.address) }}</textarea></label>
+    <label>Payment method
+      <select name="payment"><option>Cash on Delivery</option><option>Bank Transfer</option><option>Easypaisa / JazzCash</option></select>
+    </label>
+    <button class="btn">Place order</button>
+  </form>
+  <aside class="panel summary">
+    <h3>Your items</h3>
+    {% for i in items %}<div class="row"><span>{{ i.p.emoji }} {{ i.p.name }} × {{ i.qty }}</span><span>{{ i.sub|pkr }}</span></div>{% endfor %}
+    <hr>
+    <div class="row"><span>Subtotal</span><span>{{ total|pkr }}</span></div>
+    <div class="row"><span>Shipping</span><span>{{ 'Free' if shipping == 0 else shipping|pkr }}</span></div>
+    <div class="row total"><span>Total</span><span>{{ (total + shipping)|pkr }}</span></div>
+  </aside>
+</div>
+{% endblock %}

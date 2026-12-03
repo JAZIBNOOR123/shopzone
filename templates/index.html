@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Everything you need, delivered to your door.</h1>
+  <p>Browse {{ products|length }} product{{ '' if products|length==1 else 's' }} across electronics, fashion, home and sports.</p>
+</section>
+
+<form class="filters" method="get">
+  <input type="hidden" name="q" value="{{ q }}">
+  <div class="chips">
+    <a class="chip {{ '' if cat else 'on' }}" href="{{ url_for('index', q=q, sort=sort) }}">All</a>
+    {% for c in cats %}<a class="chip {{ 'on' if c==cat }}" href="{{ url_for('index', category=c, q=q, sort=sort) }}">{{ c }}</a>{% endfor %}
+  </div>
+  <input type="hidden" name="category" value="{{ cat }}">
+  <label>Sort
+    <select name="sort" onchange="this.form.submit()">
+      <option value="new" {{ 'selected' if sort=='new' }}>Newest</option>
+      <option value="low" {{ 'selected' if sort=='low' }}>Price: low to high</option>
+      <option value="high" {{ 'selected' if sort=='high' }}>Price: high to low</option>
+      <option value="name" {{ 'selected' if sort=='name' }}>Name</option>
+    </select>
+  </label>
+</form>
+
+{% if products %}
+<div class="grid">
+  {% for p in products %}
+  <article class="card">
+    <a class="thumb" href="{{ url_for('product', pid=p.id) }}" aria-label="{{ p.name }}">{{ p.emoji }}</a>
+    <div class="body">
+      <span class="muted">{{ p.category }}</span>
+      <h3><a href="{{ url_for('product', pid=p.id) }}">{{ p.name }}</a></h3>
+      <div class="row">
+        <strong>{{ p.price|pkr }}</strong>
+        {% if p.stock == 0 %}<span class="tag out">Out of stock</span>
+        {% elif p.stock <= 5 %}<span class="tag low">Only {{ p.stock }} left</span>{% endif %}
+      </div>
+      <form class="add" method="post" action="{{ url_for('cart_add', pid=p.id) }}">
+        <button class="btn" {{ 'disabled' if p.stock==0 }}>Add to cart</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><h2>No products found</h2><p>Try a different search or <a href="{{ url_for('index') }}">clear the filters</a>.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<a class="muted" href="{{ url_for('index', category=p.category) }}">← {{ p.category }}</a>
+<section class="detail">
+  <div class="bigthumb">{{ p.emoji }}</div>
+  <div>
+    <h1>{{ p.name }}</h1>
+    <p class="price">{{ p.price|pkr }}</p>
+    <p>{{ p.description }}</p>
+    <p>{% if p.stock == 0 %}<span class="tag out">Out of stock</span>
+       {% elif p.stock <= 5 %}<span class="tag low">Only {{ p.stock }} left</span>
+       {% else %}<span class="tag ok">In stock ({{ p.stock }})</span>{% endif %}</p>
+    <form class="add inline" method="post" action="{{ url_for('cart_add', pid=p.id) }}">
+      <input type="number" name="qty" value="1" min="1" max="{{ p.stock or 1 }}" aria-label="Quantity">
+      <button class="btn" {{ 'disabled' if p.stock==0 }}>Add to cart</button>
+    </form>
+  </div>
+</section>
+{% if related %}
+<h2>More in {{ p.category }}</h2>
+<div class="grid">
+  {% for r in related %}
+  <article class="card"><a class="thumb" href="{{ url_for('product', pid=r.id) }}">{{ r.emoji }}</a>
+    <div class="body"><h3><a href="{{ url_for('product', pid=r.id) }}">{{ r.name }}</a></h3><strong>{{ r.price|pkr }}</strong></div></article>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

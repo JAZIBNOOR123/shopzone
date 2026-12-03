@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Store admin</h1>{% include "admin_nav.html" %}
+<div class="stats">
+  <div class="stat"><span class="muted">Revenue</span><strong>{{ s.revenue|pkr }}</strong></div>
+  <div class="stat"><span class="muted">Orders</span><strong>{{ s.orders }}</strong></div>
+  <div class="stat"><span class="muted">Pending orders</span><strong>{{ s.pending }}</strong></div>
+  <div class="stat"><span class="muted">Customers</span><strong>{{ s.customers }}</strong></div>
+  <div class="stat"><span class="muted">Products</span><strong>{{ s.products }}</strong></div>
+  <div class="stat"><span class="muted">Low or no stock</span><strong>{{ s.low }}</strong></div>
+</div>
+<div class="panel scroll"><h3>Latest orders</h3>
+<table><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+{% for o in recent %}<tr><td><a href="{{ url_for('order_detail', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.name }}</td><td>{{ o.total|pkr }}</td><td><span class="status {{ o.status|lower }}">{{ o.status }}</span></td></tr>
+{% else %}<tr><td colspan="4" class="muted">No orders yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

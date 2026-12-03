@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ o.id }}{% endblock %}
+{% block content %}
+<h1>Order #{{ o.id }} <span class="status {{ o.status|lower }}">{{ o.status }}</span></h1>
+<div class="two">
+  <div class="panel">
+    {% for i in items %}
+    <div class="line"><span class="mini">{{ i.emoji }}</span>
+      <div class="grow"><strong>{{ i.name }}</strong><br><span class="muted">{{ i.price|pkr }} × {{ i.qty }}</span></div>
+      <strong>{{ (i.price * i.qty)|pkr }}</strong></div>
+    {% endfor %}
+    <div class="row total"><span>Total paid</span><span>{{ o.total|pkr }}</span></div>
+  </div>
+  <aside class="panel summary">
+    <h3>Delivery</h3>
+    <p>{{ o.name }}<br>{{ o.phone }}<br>{{ o.address }}</p>
+    <p class="muted">Placed {{ o.created_at }}<br>Payment: {{ o.payment }}</p>
+    {% if o.status == 'Pending' %}
+    <form method="post" action="{{ url_for('order_cancel', oid=o.id) }}" onsubmit="return confirm('Cancel this order?')">
+      <button class="btn danger block">Cancel order</button></form>
+    {% endif %}
+    {% if me.is_admin %}
+    <form method="post" action="{{ url_for('admin_order_status', oid=o.id) }}" class="inline">
+      <select name="status">{% for s in STATUSES %}<option {{ 'selected' if s==o.status }}>{{ s }}</option>{% endfor %}</select>
+      <button class="btn ghost">Set</button></form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

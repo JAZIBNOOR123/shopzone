@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+{% if orders %}
+<div class="panel scroll"><table>
+  <tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr>
+  {% for o in orders %}
+  <tr><td>#{{ o.id }}</td><td>{{ o.created_at }}</td><td>{{ o.total|pkr }}</td>
+      <td><span class="status {{ o.status|lower }}">{{ o.status }}</span></td>
+      <td><a href="{{ url_for('order_detail', oid=o.id) }}">View</a></td></tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<div class="empty"><h2>No orders yet</h2><p>Your orders will appear here after checkout.</p><a class="btn" href="{{ url_for('index') }}">Start shopping</a></div>
+{% endif %}
+{% endblock %}
